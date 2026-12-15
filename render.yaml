@@ -1,0 +1,21 @@
+# Render Blueprint: free-tier demo deployment (one Docker image serves the React app and the API).
+# Database settings (DB_URL, DB_USERNAME, DB_PASSWORD) point at a TiDB Cloud / MySQL
+# database and are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: order-routing-app
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false
